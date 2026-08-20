@@ -40,7 +40,7 @@
 .hero h1{color:#fff;margin-bottom:1.25rem}
 .hero h1 em{font-style:normal;color:var(--pale)}
 .hero__sub{color:rgba(255,255,255,.9);font-size:1.08rem;margin-bottom:2rem;max-width:34rem}
-.hero__trust{display:flex;flex-wrap:wrap;gap:.55rem 1.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.18)}
+.hero__trust{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1.8rem 0 0;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.18)}
 .hero__trust span{font-size:.82rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:.45rem}
 .hero__trust strong{color:#fff;font-weight:700}
 .tick{width:15px;height:15px;flex:none;fill:var(--pale)}
@@ -74,6 +74,7 @@
 .terr__list li{font-size:.85rem;font-weight:600;padding:.45rem .85rem;border-radius:6px;background:var(--pale);color:var(--navy)}
 .terr__card--quiet .terr__list li{background:var(--grey);color:var(--ink-soft);font-weight:500}
 .terr__note{font-size:.82rem;color:var(--ink-soft);margin-top:1.2rem}
+.terr__card--quiet{grid-column:1/-1}
 .terr__card--source{background:var(--navy);color:#fff}
 .terr__card--source h3{color:#fff}
 .terr__card--source .pill{background:var(--orange);color:#fff}
