@@ -26,7 +26,7 @@
 .hero__bg img{width:100%;height:100%;object-fit:cover}
 .hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(36,31,58,.96) 0%,rgba(36,31,58,.88) 42%,rgba(49,42,78,.62) 100%)}
 .hero__in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
-.hero__cta{margin-top:2rem}
+.hero__cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.9rem}
 .btn--xl{font-size:1rem;padding:1.1rem 2.1rem}
 .hero__cta .fc-alt{text-align:left;margin-top:1rem}
 .hero__cta .fc-alt a{color:rgba(255,255,255,.85)}
@@ -74,6 +74,25 @@
 .terr__list li{font-size:.85rem;font-weight:600;padding:.45rem .85rem;border-radius:6px;background:var(--pale);color:var(--navy)}
 .terr__card--quiet .terr__list li{background:var(--grey);color:var(--ink-soft);font-weight:500}
 .terr__note{font-size:.82rem;color:var(--ink-soft);margin-top:1.2rem}
+.terr__intro{font-size:.9rem;color:var(--ink-soft);margin-bottom:1rem}
+.statepick{display:flex;flex-wrap:wrap;gap:.5rem}
+.statebtn{font:inherit;cursor:pointer;border:1px solid var(--grey-dark);background:#fff;color:var(--navy);border-radius:999px;padding:.5rem .95rem;font-size:.84rem;font-weight:600;display:inline-flex;gap:.45rem;align-items:center;transition:background .15s,border-color .15s}
+.statebtn:hover{border-color:var(--orange)}
+.statebtn[aria-expanded="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.statebtn i{font-style:normal;font-size:.72rem;opacity:.7}
+.statebtn[aria-expanded="true"] i{opacity:.9}
+.terr__panel:empty{display:none}
+.terr__panel{margin-top:1.2rem;display:grid;gap:.7rem}
+.site{border:1px solid var(--grey-dark);border-radius:10px;padding:1rem 1.1rem;display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;align-items:center}
+.site h4{font-size:1rem;margin:0}
+.site__meta{font-size:.8rem;color:var(--ink-soft);margin-top:.25rem}
+.site__tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.22rem .5rem;border-radius:4px;background:#E8F3EC;color:#2A6B45;margin-left:.5rem}
+.site__tag--soon{background:#FDF0E4;color:#9A5A1E}
+.site__tag--offer{background:var(--grey);color:var(--ink-soft)}
+.site .btn{padding:.6rem 1.1rem;font-size:.8rem;white-space:nowrap}
+.site--none{grid-template-columns:1fr;color:var(--ink-soft);font-size:.9rem}
+.proof__next{margin-top:2.4rem;text-align:center}
+.proof__next p{margin:0 auto 1.1rem;color:var(--ink-soft)}
 .terr__card--quiet{grid-column:1/-1}
 .terr__card--source{background:var(--navy);color:#fff}
 .terr__card--source h3{color:#fff}
@@ -86,8 +105,13 @@
 .draft{display:block;margin-top:1.2rem;padding:.7rem .9rem;border-left:3px solid var(--orange);background:#FDF3EA;font-size:.78rem;color:#8A5320;border-radius:0 4px 4px 0;max-width:none}
 
 /* ---------- split ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.split__img img{border-radius:var(--r);width:100%;height:420px;object-fit:cover}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:stretch}
+.split>div{display:flex;flex-direction:column;justify-content:center}
+.split__img{display:block}
+.split__img img{border-radius:var(--r);width:100%;height:100%;min-height:480px;object-fit:cover}
+.split h2{margin-bottom:1.1rem}
+.split .label{margin-bottom:.9rem}
+.split p+p{margin-top:1rem}
 .split p+p{margin-top:1rem}
 .pricerow{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap}
 .pricebox{flex:1 1 190px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:1.1rem 1.2rem}
@@ -169,7 +193,19 @@
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .nav__links{display:none}
-  .hero__in{grid-template-columns:1fr;gap:2.5rem}
+  .hero__in{grid-template-columns:1fr;gap:1.8rem}
+  .hero__in>div:first-child{display:contents}
+  .hero__eyebrow{order:1}
+  .hero h1{order:2}
+  .hero__media{order:3;margin:.4rem 0}
+  .hero__sub{order:4}
+  .hero__trust{order:5}
+  .hero__cta{order:6}
+  .hero__cta .btn{width:100%;text-align:center}
+  .split h2{margin-bottom:1rem}
+  .split .label{margin-bottom:.8rem}
+  .site{grid-template-columns:1fr}
+  .site .btn{width:100%;text-align:center}
   .split,.sam,.final,.terr,.proof{grid-template-columns:1fr;gap:2.2rem}
   .split__img{order:-1}
   .sam__media img{height:320px}
@@ -231,8 +267,8 @@
         <span><svg class="tick" viewBox="0 0 20 20"><path d="M7.6 14.6 3.4 10.4l1.4-1.4 2.8 2.8 7.6-7.6 1.4 1.4z"/></svg>100% Australian owned, no private equity</span>
       </div>
       <div class="hero__cta">
-        <a class="btn btn--xl" href="#enquire">Free Info Pack &amp; Available Locations</a>
-        <p class="fc-alt"><a href="#territories">Or see where territories are available &#8595;</a></p>
+        <a class="btn btn--xl" href="#enquire">Download Free Info Pack</a>
+        <a class="btn btn--xl btn--ghost" href="#territories">See Available Locations</a>
       </div>
     </div>
 
@@ -258,6 +294,7 @@
     <div class="stat"><b>+31%</b><span>REVENUE YoY</span></div>
     <div class="stat"><b>+38.9%</b><span>MEMBERSHIPS YoY</span></div>
     <div class="stat"><b>7</b><span>NEW CLUBS IN 12 MONTHS</span></div>
+    <div class="stat"><b>~10%</b><span>WAGE COST OF REVENUE</span></div>
   </div>
 </div>
 
@@ -271,15 +308,11 @@
     </div>
     <div class="terr">
       <div class="terr__card terr__card--open">
-        <h3>Territories available <span class="pill">9 regions</span></h3>
-        <ul class="terr__list">
-          <li>Queensland</li><li>New South Wales</li><li>Victoria</li>
-          <li>Western Australia</li><li>South Australia</li>
-          <li>Australian Capital Territory</li><li>Tasmania</li>
-          <li>Northern Territory</li><li>Gold Coast</li>
-        </ul>
-        <p class="terr__note">Prime sites move quickly. We work with commercial agents across the country who know the model, so we often see sites before they're listed.</p>
-        <p class="draft"><strong>DRAFT - confirm with Sam before this page goes live.</strong> The nine regions above are taken from the current Gyms For Sale page. If there are specific suburbs open right now, list those instead. A named suburb converts far better than a state.</p>
+        <h3>Territories available <span class="pill" id="terrCount">9 regions</span></h3>
+        <p class="terr__intro">Pick a state to see what&rsquo;s open right now.</p>
+        <div class="statepick" id="statePick"></div>
+        <div class="terr__panel" id="terrPanel"></div>
+        <p class="draft"><strong>DRAFT - the suburbs below are placeholders.</strong> This is here to show how the finished thing behaves: pick a state, see the real sites, enquire on one. Sam supplies the actual list and from then on it&rsquo;s one spreadsheet row per territory, no code.</p>
       </div>
       <div class="terr__card terr__card--source">
         <h3>Nothing open where you live? <span class="pill">We&rsquo;ll find you a site</span></h3>
@@ -329,6 +362,7 @@
         <div class="pricebox"><b>$29.95<span style="font-size:.85rem;font-weight:600">/wk</span></b><span>Functional group training</span></div>
         <div class="pricebox"><b>200-350<span style="font-size:.85rem;font-weight:600">sqm</span></b><span>Typical site size</span></div>
       </div>
+      <a class="btn" href="#enquire" style="margin-top:1.8rem">Download Free Info Pack</a>
     </div>
   </div>
 </section>
@@ -428,7 +462,8 @@
   <div class="container">
     <div class="sec-head">
       <p class="label">Owners, not case studies</p>
-      <h2>What it looked like for four of them</h2>
+      <h2>What it looked like for a few of them</h2>
+      <p>Twenty seven gyms, twenty seven owners who started exactly where you are. These are four of them.</p>
     </div>
     <div class="proof proof--four">
       <div class="proof__card">
@@ -475,6 +510,10 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="proof__next">
+      <p>Every one of these started as somebody reading a page like this one.</p>
+      <a class="btn" href="#enquire">Download Free Info Pack</a>
     </div>
   </div>
 </section>
@@ -606,6 +645,98 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});
   });
 });
+</script>
+
+<script>
+/* ---------------------------------------------------------------
+   TERRITORY PICKER
+   ⛔ PLACEHOLDER DATA. Every suburb below is invented to demonstrate
+   the behaviour. Sam supplies the real list.
+   In the rebuild this array is a CMS collection / spreadsheet: one row
+   per territory, and the page, the map and the form dropdown all read
+   from it. Nobody edits HTML to change a territory again.
+   status: "available" | "soon" | "offer"
+----------------------------------------------------------------- */
+var TERRITORIES = [
+  {state:"Queensland", code:"QLD", sites:[
+    {suburb:"Toowoomba",        status:"available", size:"280sqm", note:"Retail strip, 4,800 homes in catchment, no 24/7 competitor within 6km"},
+    {suburb:"Bundaberg",        status:"available", size:"240sqm", note:"Regional centre, existing Stepz members travelling in from the area"},
+    {suburb:"Springfield Lakes",status:"available", size:"320sqm", note:"High-growth corridor, new residential releases through 2027"},
+    {suburb:"Burnside",         status:"soon",      size:"300sqm", note:"Fitout underway, opening next quarter"},
+    {suburb:"Rothwell",         status:"offer",     size:"260sqm", note:"Under offer, register to be told if it frees up"}
+  ]},
+  {state:"New South Wales", code:"NSW", sites:[
+    {suburb:"Orange",           status:"available", size:"250sqm", note:"Regional, same profile as Dubbo which filled fast"},
+    {suburb:"Wagga Wagga",      status:"available", size:"290sqm", note:"University town, strong 18-34 catchment"},
+    {suburb:"Narellan",         status:"offer",     size:"300sqm", note:"Under offer"}
+  ]},
+  {state:"Victoria", code:"VIC", sites:[
+    {suburb:"Geelong North",    status:"available", size:"310sqm", note:"First Stepz in Victoria, founding-territory terms"},
+    {suburb:"Mickleham",        status:"soon",      size:"280sqm", note:"DA pending"}
+  ]},
+  {state:"Western Australia", code:"WA", sites:[
+    {suburb:"Joondalup",        status:"available", size:"300sqm", note:"Open state, first-mover on the whole WA network"}
+  ]},
+  {state:"South Australia", code:"SA", sites:[
+    {suburb:"Mount Gambier",    status:"available", size:"240sqm", note:"Regional, one existing SA gym trading at Barmera"}
+  ]},
+  {state:"ACT", code:"ACT", sites:[
+    {suburb:"Belconnen",        status:"available", size:"270sqm", note:"Three Stepz already trading in the ACT"}
+  ]},
+  {state:"Tasmania", code:"TAS", sites:[]},
+  {state:"Northern Territory", code:"NT", sites:[]},
+  {state:"Gold Coast", code:"GC", sites:[
+    {suburb:"Coomera",          status:"available", size:"330sqm", note:"Fastest growing catchment on the coast"}
+  ]}
+];
+
+(function(){
+  var pick = document.getElementById('statePick');
+  var panel = document.getElementById('terrPanel');
+  var count = document.getElementById('terrCount');
+  if(!pick || !panel) return;
+
+  var total = TERRITORIES.reduce(function(n,t){
+    return n + t.sites.filter(function(s){ return s.status === 'available'; }).length;
+  },0);
+  if(count) count.textContent = total + ' sites open';
+
+  var TAG = {available:['Available',''], soon:['Opening soon',' site__tag--soon'], offer:['Under offer',' site__tag--offer']};
+
+  TERRITORIES.forEach(function(t,i){
+    var open = t.sites.filter(function(s){ return s.status === 'available'; }).length;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'statebtn';
+    b.setAttribute('aria-expanded','false');
+    b.innerHTML = t.state + ' <i>' + (open ? open : 'enquire') + '</i>';
+    b.addEventListener('click', function(){ show(i, b); });
+    pick.appendChild(b);
+  });
+
+  function show(i, btn){
+    var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+    Array.prototype.forEach.call(pick.children, function(c){ c.setAttribute('aria-expanded','false'); });
+    if(wasOpen){ panel.innerHTML = ''; return; }
+    btn.setAttribute('aria-expanded','true');
+
+    var t = TERRITORIES[i];
+    if(!t.sites.length){
+      panel.innerHTML = '<div class="site site--none">No site listed in ' + t.state +
+        ' yet, and that is not a no. Tell us the area you want and we research the catchment and find you one. ' +
+        '<a class="btn" href="#enquire" style="margin-top:.9rem">Ask about ' + t.state + '</a></div>';
+      return;
+    }
+    panel.innerHTML = t.sites.map(function(s){
+      var tag = TAG[s.status] || TAG.available;
+      return '<div class="site">' +
+        '<div><h4>' + s.suburb + '<span class="site__tag' + tag[1] + '">' + tag[0] + '</span></h4>' +
+        '<p class="site__meta">' + s.size + ' &middot; ' + s.note + '</p></div>' +
+        '<a class="btn" href="#enquire" data-suburb="' + s.suburb + '">Enquire</a>' +
+      '</div>';
+    }).join('');
+  }
+})();
 </script>
 </body>
 </html>
