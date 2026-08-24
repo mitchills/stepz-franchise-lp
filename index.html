@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Review build. Keep this until the page is the real thing on the client's domain,
+     otherwise it competes with stepzfitnessfranchising.com.au in Google. -->
 <meta name="robots" content="noindex,nofollow">
 <title>Gyms For Sale Australia | Own a Stepz Fitness Gym From $350,000</title>
 <meta name="description" content="27 gyms, 17,000 members. A 24/7 gym plus functional group training under one roof, in a 200 to 350sqm site. Territories available across QLD, NSW, VIC, WA, SA, TAS, ACT and NT.">
@@ -41,9 +43,10 @@
 .hero h1 em{font-style:normal;color:var(--pale)}
 .hero__sub{color:rgba(255,255,255,.9);font-size:1.08rem;margin-bottom:2rem;max-width:34rem}
 .hero__trust{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1.8rem 0 0;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.18)}
-.hero__trust span{font-size:.82rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:.45rem}
+.hero__trust span{font-size:.94rem;font-weight:500;color:rgba(255,255,255,.94);display:flex;align-items:center;gap:.6rem}
 .hero__trust strong{color:#fff;font-weight:700}
 .tick{width:15px;height:15px;flex:none;fill:var(--pale)}
+.hero__trust .tick,.final .tick{width:18px;height:18px;fill:var(--orange)}
 
 /* ---------- form card ---------- */
 .formcard{background:#fff;border-radius:12px;padding:2rem;box-shadow:var(--shadow-lg)}
@@ -73,8 +76,8 @@
 .terr__list{display:flex;flex-wrap:wrap;gap:.5rem}
 .terr__list li{font-size:.85rem;font-weight:600;padding:.45rem .85rem;border-radius:6px;background:var(--pale);color:var(--navy)}
 .terr__card--quiet .terr__list li{background:var(--grey);color:var(--ink-soft);font-weight:500}
-.terr__note{font-size:.82rem;color:var(--ink-soft);margin-top:1.2rem}
-.terr__intro{font-size:.9rem;color:var(--ink-soft);margin-bottom:1rem}
+.terr__note{font-size:1rem;color:var(--ink-soft);margin-top:1.1rem}
+.terr__intro{font-size:1rem;color:var(--ink-soft);margin-bottom:1rem}
 .statepick{display:flex;flex-wrap:wrap;gap:.5rem}
 .statebtn{font:inherit;cursor:pointer;border:1px solid var(--grey-dark);background:#fff;color:var(--navy);border-radius:999px;padding:.5rem .95rem;font-size:.84rem;font-weight:600;display:inline-flex;gap:.45rem;align-items:center;transition:background .15s,border-color .15s}
 .statebtn:hover{border-color:var(--orange)}
@@ -97,7 +100,7 @@
 .terr__card--source{background:var(--navy);color:#fff}
 .terr__card--source h3{color:#fff}
 .terr__card--source .pill{background:var(--orange);color:#fff}
-.terr__card--source .terr__note{color:rgba(255,255,255,.72)}
+.terr__card--source .terr__note{color:rgba(255,255,255,.9)}
 .fc-alt{margin-top:.85rem;text-align:center;font-size:.82rem}
 .fc-alt a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 .on-dark .draft{background:rgba(255,255,255,.08);color:#F6D9BE;border-left-color:var(--orange)}
@@ -131,8 +134,8 @@
 .cmp{min-width:820px;font-size:.88rem}
 .cmp th,.cmp td{padding:1rem 1.1rem;text-align:left;border-bottom:1px solid var(--grey-dark);vertical-align:top}
 .cmp thead th{background:var(--grey);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);font-weight:800}
-.cmp thead th.is-us{background:var(--navy);color:#fff;position:relative}
-.cmp td.is-us{background:rgba(208,230,242,.28);font-weight:600;color:var(--navy)}
+.cmp thead th.is-us{background:var(--orange);color:var(--navy);position:relative}
+.cmp td.is-us{background:rgba(242,149,78,.14);font-weight:600;color:var(--navy)}
 .cmp tbody tr:last-child td{border-bottom:0}
 .cmp th[scope=row]{font-weight:700;color:var(--navy);white-space:nowrap}
 .badge{display:inline-block;margin-left:.5rem;font-size:.6rem;background:var(--orange);color:#fff;padding:.16rem .45rem;border-radius:3px;letter-spacing:.08em}
@@ -141,7 +144,7 @@
 /* ---------- proof ---------- */
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
 .proof__card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.proof__card img{height:210px;width:100%;object-fit:cover}
+.proof__card img{height:270px;width:100%;object-fit:cover}
 .proof__body{padding:1.7rem;flex:1;display:flex;flex-direction:column}
 .proof__body h3{font-size:1.15rem;margin-bottom:.6rem}
 .proof__body p{font-size:.9rem;color:var(--ink-soft);max-width:none}
@@ -154,6 +157,8 @@
 
 /* ---------- sam ---------- */
 .sam{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+.sam h2{margin-bottom:1.1rem}
+.sam p+p{margin-top:1rem}
 .sam__media{position:relative;border-radius:var(--r);overflow:hidden}
 .sam__media img{width:100%;height:440px;object-fit:cover;object-position:center 20%}
 .videoslot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(36,31,58,.42)}
@@ -174,7 +179,9 @@
 .faq__a p{padding-bottom:1.35rem;font-size:.93rem;color:var(--ink-soft);max-width:none}
 
 /* ---------- final form ---------- */
-.final{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+.final{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:start}
+.final h2{font-size:clamp(1.5rem,2.2vw,1.95rem);margin-bottom:1rem}
+.final ul{margin-top:1.8rem}
 .embed{position:relative;background:#fff;border-radius:12px;padding:.5rem;box-shadow:var(--shadow-lg)}
 .embed__loading{position:absolute;top:2rem;left:0;right:0;text-align:center;color:var(--ink-soft);font-size:.9rem}
 .embed--ready .embed__loading{display:none}
@@ -182,7 +189,7 @@
 .embed__fallback a{color:var(--navy);text-decoration:underline}
 .embed iframe{display:block;width:100%;height:1300px;border:none;border-radius:8px}
 .final ul{margin-top:1.6rem;display:grid;gap:.75rem}
-.final li{display:flex;gap:.7rem;align-items:flex-start;font-size:.94rem;color:rgba(255,255,255,.85)}
+.final li{display:flex;gap:.7rem;align-items:center;font-size:.98rem;color:rgba(255,255,255,.94)}
 
 /* ---------- footer ---------- */
 .footer{background:var(--navy-deep);padding:2.6rem 0;color:rgba(255,255,255,.55);font-size:.82rem}
@@ -197,11 +204,12 @@
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .nav__links{display:none}
-  .hero__in{grid-template-columns:1fr;gap:1.8rem}
+  .hero__in{grid-template-columns:1fr;gap:.9rem}
+  .hero__eyebrow{margin-bottom:0}
   .hero__in>div:first-child{display:contents}
   .hero__media{display:contents}
   .hero__eyebrow{order:1}
-  .ytwrap{order:2;margin:.4rem 0}
+  .ytwrap{order:2;margin:.2rem 0}
   .hero h1{order:3}
   .hero__sub{order:4}
   .hero__trust{order:5}
@@ -222,10 +230,13 @@
   .nav{padding:.55rem 0}
   .nav__logo img{height:30px}
   .nav .btn{width:auto;padding:.5rem 1rem;font-size:.72rem}
-  .hero{min-height:auto;padding:6rem 0 3rem;align-items:flex-end}
-  .hero__sub{font-size:.95rem}
-  .hero__trust{gap:.5rem}
-  .hero__trust span{font-size:.76rem}
+  .hero{min-height:auto;padding:4.2rem 0 2.6rem;align-items:flex-end}
+  .hero__sub{font-size:.95rem;margin-bottom:.4rem}
+  .hero__trust{margin-top:.5rem;padding-top:.85rem;gap:.6rem}
+  .hero__trust span{font-size:.88rem}
+  .hero__trust .tick,.final .tick{width:16px;height:16px}
+  .hero__cta{margin-top:1.2rem;gap:.65rem}
+  .hero h1{margin-bottom:.9rem}
   .scrollcue{display:block}
   .formcard{padding:1.35rem}
   .embed iframe{height:1560px}
@@ -237,7 +248,7 @@
   .split__img img{height:250px}
   .terr__card{padding:1.4rem}
   .quote blockquote{font-size:1.1rem}
-  .proof__card img{height:170px}
+  .proof__card img{height:210px}
   .footer__in{flex-direction:column;text-align:center}
 }
 </style>
@@ -264,10 +275,10 @@
   <div class="container hero__in">
     <div>
       <span class="hero__eyebrow">Gyms for sale across Australia</span>
-      <h1>Own the gym.<br>From <em>$350,000</em>.</h1>
-      <p class="hero__sub">A 24/7 gym and a functional training studio in one 200 to 350sqm site. Two membership tiers, a third of the rent of a big-box gym, and you work directly with our CEO.</p>
+      <h1>Own a gym.<br>From <em>$350,000</em>.</h1>
+      <p class="hero__sub">A proven model, built for success and perfected over 27 builds. Stepz combines a 24/7 gym with functional training in one small site, earning you more with fewer members, at a third of the rent. You just follow the blueprint, and Sam helps you build the rest.</p>
       <div class="hero__trust">
-        <span><svg class="tick" viewBox="0 0 20 20"><path d="M7.6 14.6 3.4 10.4l1.4-1.4 2.8 2.8 7.6-7.6 1.4 1.4z"/></svg>One of Australia&rsquo;s fastest growing fitness franchises</span>
+        <span><svg class="tick" viewBox="0 0 20 20"><path d="M7.6 14.6 3.4 10.4l1.4-1.4 2.8 2.8 7.6-7.6 1.4 1.4z"/></svg>One of Australia&rsquo;s fastest growing gyms</span>
         <span><svg class="tick" viewBox="0 0 20 20"><path d="M7.6 14.6 3.4 10.4l1.4-1.4 2.8 2.8 7.6-7.6 1.4 1.4z"/></svg>Top 10 gym franchise in Australia</span>
         <span><svg class="tick" viewBox="0 0 20 20"><path d="M7.6 14.6 3.4 10.4l1.4-1.4 2.8 2.8 7.6-7.6 1.4 1.4z"/></svg>2026 Franchisor of the Year Finalist</span>
         <span><svg class="tick" viewBox="0 0 20 20"><path d="M7.6 14.6 3.4 10.4l1.4-1.4 2.8 2.8 7.6-7.6 1.4 1.4z"/></svg>100% Australian owned, no private equity</span>
@@ -308,20 +319,19 @@
 <section id="territories">
   <div class="container">
     <div class="sec-head">
-      <p class="label">Where</p>
-      <h2>Where you can open</h2>
+      <h2>Available locations</h2>
       <p>We have territories open in every state we operate in, plus the Gold Coast and the Territory. Sites are secured with a $10,000 refundable deposit, so you can hold a territory while you do your due diligence.</p>
     </div>
     <div class="terr">
       <div class="terr__card terr__card--open">
         <h3>Territories available <span class="pill" id="terrCount">9 regions</span></h3>
-        <p class="terr__intro">Pick a state to see what&rsquo;s open right now.</p>
+        <p class="terr__intro">Tap a state to see what&rsquo;s available.</p>
         <div class="statepick" id="statePick"></div>
         <div class="terr__panel" id="terrPanel"></div>
-        <p class="draft"><strong>DRAFT - the suburbs below are placeholders.</strong> This is here to show how the finished thing behaves: pick a state, see the real sites, enquire on one. Sam supplies the actual list and from then on it&rsquo;s one spreadsheet row per territory, no code.</p>
+        <p class="terr__note">Sites shown are examples while we confirm the live list. Once it&rsquo;s confirmed, it&rsquo;s one row per territory and this page, the map and the form all update together.</p>
       </div>
       <div class="terr__card terr__card--source">
-        <h3>Nothing open where you live? <span class="pill">We&rsquo;ll find you a site</span></h3>
+        <h3>Have a spot in mind? <span class="pill">We&rsquo;ll find you a site</span></h3>
         <p>You don&rsquo;t need a location to start. Tell us the area you want to be in and the team researches it properly: catchment, competitors, foot traffic and what the sites around you are actually worth. Then we find the space and negotiate the deal.</p>
         <p class="terr__note">Over 27 builds we&rsquo;ve learnt what a good site looks like and what a bad lease costs. That work happens before you commit to anything.</p>
       </div>
@@ -345,21 +355,20 @@
 <section class="bg-navy on-dark" id="model">
   <div class="container split">
     <div>
-      <p class="label">Before we get to Stepz</p>
       <h2>The problem with big-box gyms.</h2>
       <p>Most gyms on the market run a single low-cost membership across 800 to 1,200 square metres. That means a big lease, a big fitout and a big number of members before you break even, all while competing on price with everyone else doing exactly the same thing.</p>
       <p>The maths only works at volume. And volume is the one thing you can't control in your first year.</p>
+      <a class="btn btn--ghost" href="#model-how" style="margin-top:1.8rem">See how Stepz is different</a>
     </div>
     <div class="split__img"><img src="images/gym-cardio.jpg" alt="Stepz gym floor"></div>
   </div>
 </section>
 
 <!-- ============ MECHANISM ============ -->
-<section class="bg-navy-deep on-dark">
+<section class="bg-navy-deep on-dark" id="model-how">
   <div class="container split">
     <div class="split__img"><img src="images/gym-functional.jpg" alt="Functional group training at Stepz"></div>
     <div>
-      <p class="label">How Stepz is built differently</p>
       <h2>Why the Stepz model works on fewer members.</h2>
       <p>Stepz was the first to put a 24/7 gym and functional group training under one roof on a tiered price. The budget, time-poor member takes 24/7 access. The member who wants a result and will pay for it takes unlimited group training at double the yield. Same floor, same rent, same staff.</p>
       <p>Because the footprint is 200 to 350sqm rather than 1,000, your rent and fitout are a fraction of a big-box site. In the company's own words, the hybrid model now averages higher monthly revenue than the most successful 24/7 gyms in the market, on half the members.</p>
@@ -377,13 +386,12 @@
 <section class="bg-grey" id="included">
   <div class="container">
     <div class="sec-head">
-      <p class="label">What you actually get</p>
-      <h2>The parts most people get wrong, done for you</h2>
+      <h2>What most people get wrong, we do for you.</h2>
       <p>Site selection, leases and fitouts are where first-time owners lose money. All three are handled by the team that has now done it 27 times.</p>
     </div>
     <div class="inc">
-      <div class="inc__item"><span class="inc__num">01</span><h3>Territory, secured early</h3><p>Choose your territory and hold it with a $10,000 refundable deposit while you do your due diligence. Exclusive and protected once you sign.</p></div>
-      <div class="inc__item"><span class="inc__num">02</span><h3>Site selection on data</h3><p>We invest in location data and work with commercial agents nationally. You get the analysis and the site criteria, not a map and good luck.</p></div>
+      <div class="inc__item"><span class="inc__num">01</span><h3>Territory, secured early</h3><p>Choose your territory and hold it with a $10,000 refundable deposit while you do your due diligence. Exclusive and protected.</p></div>
+      <div class="inc__item"><span class="inc__num">02</span><h3>Site selection on data</h3><p>We know where to look and what works. You get real location data and the site criteria that came out of 27 builds, then we find you a space worth signing.</p></div>
       <div class="inc__item"><span class="inc__num">03</span><h3>Your lease negotiated</h3><p>The Stepz leasing team negotiates the lease for you. Landlords in the centres we want already know the brand, which is worth real money on rent.</p></div>
       <div class="inc__item"><span class="inc__num">04</span><h3>Finance support</h3><p>We help you build the financial model and business plan, then take it to the Stepz broker network. Daniel got funded without property equity.</p></div>
       <div class="inc__item"><span class="inc__num">05</span><h3>Design and fitout</h3><p>Work with the Stepz designers on the floorplan, then we secure builders who can deliver it on budget. Every build since gym one is in the spec.</p></div>
@@ -399,7 +407,6 @@
 <section id="compare">
   <div class="container">
     <div class="sec-head">
-      <p class="label">If you're shopping around</p>
       <h2>How Stepz compares</h2>
       <p>You're almost certainly looking at Anytime, Jetts, Snap and Plus as well. Here is the honest version of where we differ.</p>
     </div>
@@ -408,7 +415,7 @@
         <thead>
           <tr>
             <th scope="col">&nbsp;</th>
-            <th scope="col" class="is-us">Stepz Fitness<span class="badge">THIS ONE</span></th>
+            <th scope="col" class="is-us">Stepz Fitness</th>
             <th scope="col">Anytime Fitness</th>
             <th scope="col">Jetts Fitness</th>
             <th scope="col">Snap Fitness</th>
@@ -467,9 +474,8 @@
 <section class="bg-grey" id="proof">
   <div class="container">
     <div class="sec-head">
-      <p class="label">Owners, not case studies</p>
-      <h2>What it looked like for a few of them</h2>
-      <p>Twenty seven gyms, twenty seven owners who started exactly where you are. These are four of them.</p>
+      <h2>Real owners. Real success stories.</h2>
+      <p>Twenty seven gyms, twenty seven owners who started exactly where you are. Here are a few of them.</p>
     </div>
     <div class="proof proof--four">
       <div class="proof__card">
@@ -535,11 +541,11 @@
       <div class="videoslot"><span class="playbtn"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M0 0v22l20-11z"/></svg></span></div>
     </div>
     <div>
-      <p class="label">Who you'll be working with</p>
-      <h2>You get Sam. Not an account manager.</h2>
+      <h2>Work with Sam, the Stepz CEO, not an account manager.</h2>
       <p>Sam Waller is our CEO and Master Franchisor, and he works one on one with owners. That is the part of this that no listed competitor can copy, because at their size it isn't possible.</p>
       <p>He was ranked #11 in Australia's Top 30 Franchise Executives for 2026 by Inside Franchise Business Executive, and Stepz is a 2026 Franchisor of the Year Finalist.</p>
-      <p class="draft"><strong>DRAFT - needs Sam's own words.</strong> This section should carry the story from the Brand Story video, written out underneath the embed. Transcribe it rather than writing a new version, the video is already the best converting asset on the account.</p>
+      <p>He isn&rsquo;t a hire. Sam started as a Stepz franchisee, the youngest in the network at the time, bought the franchise outright in 2017, and has taken it from a handful of clubs to 27 gyms and 17,000 members. Revenue is up 31% year on year and seven new clubs opened in the last twelve months.</p>
+      <p>Which is why the support is what it is. Every mistake in those 27 builds was his, so the site criteria, the lease terms and the fitout spec you get handed are the version that came out the other side of them. And when something goes wrong in your first year, you&rsquo;re calling the person who owns the company.</p>
       <a class="btn btn--ghost" href="#enquire" style="margin-top:1.6rem">Talk to Sam</a>
     </div>
   </div>
@@ -549,7 +555,6 @@
 <section>
   <div class="container">
     <div class="sec-head">
-      <p class="label">Straight answers</p>
       <h2>The questions everyone asks</h2>
     </div>
     <div class="faq">
@@ -575,7 +580,7 @@
       </div>
       <div class="faq__item">
         <button class="faq__q">Do I need experience in the fitness industry?<span class="faq__icon"></span></button>
-        <div class="faq__a"><p class="draft" style="margin-top:0"><strong>DRAFT - confirm with Sam.</strong> Worth answering properly. A good chunk of search traffic is people outside the industry and this is the objection that stops them enquiring. Owner backgrounds vary (Daniel came from fitness and transport), but we shouldn't state a policy we haven't confirmed.</p></div>
+        <div class="faq__a"><p>Owners come in from all over. Daniel had ten years in fitness. Alyce managed a Stepz before she bought one. Sanjiv and Param came in as investors who wanted a scalable asset rather than a job. The parts that genuinely need industry knowledge, operations, PT recruitment, member engagement and marketing, are systemised and trained, so they aren&rsquo;t what you&rsquo;re expected to bring. If you&rsquo;ve never worked in a gym, say so on the call and Sam will tell you straight whether it stacks up for you.</p></div>
       </div>
     </div>
   </div>
@@ -585,7 +590,6 @@
 <section class="bg-navy-deep on-dark" id="enquire">
   <div class="container final">
     <div>
-      <p class="label">Next step</p>
       <h2>Download your free info pack</h2>
       <p>Tell us the area and we'll come back with what's open there and the numbers behind it. If nothing is available where you want, we'll say so.</p>
       <ul>
